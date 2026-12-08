@@ -84,6 +84,11 @@ const Navbar = () => {
   };
 
   const fetchWishlistcount = async () => {
+    if (!userId) {
+      setWishlistCount(0);
+      setLoading(false);
+      return;
+    }
     try {
       const res = await getAxios().get(`wishlist/count/${userId}`);
       if (res.status !== 200) {
@@ -99,7 +104,7 @@ const Navbar = () => {
   useEffect(() => {
     fetchCategories();
     fetchWishlistcount();
-  }, []);
+  }, [userId]);
 
   // When categories load, set default openCategory if none selected yet
   useEffect(() => {
