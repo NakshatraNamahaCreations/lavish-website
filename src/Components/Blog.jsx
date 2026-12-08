@@ -225,8 +225,10 @@ const Blog = () => {
                       Read More →
                     </button>
                     <p>
-                      {blog?.createdAt
-                        ? new Date(blog.createdAt).toLocaleDateString("en-GB")
+                      {blog?.publishedDate || blog?.createdAt
+                        ? new Date(
+                            blog.publishedDate || blog.createdAt
+                          ).toLocaleDateString("en-GB")
                         : ""}
                     </p>
                   </div>

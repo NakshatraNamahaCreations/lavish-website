@@ -60,7 +60,7 @@ const BlogDetails = () => {
   }, [title]);
 
   const alterTitle = blog ? kebabToTitle(blog?.title) : "";
-  const formattedDate = blog?.createdAt?.split("T")[0];
+  const formattedDate = (blog?.publishedDate || blog?.createdAt)?.split("T")[0];
 
   const handleChange = (e) => {
     const { name, value } = e.target;

@@ -3,10 +3,10 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { createRequire } from 'module'
+import puppeteer from 'puppeteer'
 
 const require = createRequire(import.meta.url)
 const vitePrerender = require('vite-plugin-prerender')
-const puppeteer = require('puppeteer')
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
